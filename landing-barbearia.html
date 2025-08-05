@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Premium - Seu novo estilo começa aqui</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            line-height: 1.2;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 150px 48px 100px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        .content-container {
+            max-width: 1440px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .social-proof {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+
+        .profile-images {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #1a1a1a;
+            margin-left: -8px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:first-child {
+            margin-left: 0;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.2);
+            z-index: 10;
+        }
+
+        .main-headline {
+            font-family: 'Inter Display', sans-serif;
+            font-size: 80px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.4s;
+        }
+
+        .highlight-text {
+            color: #d4af37;
+            position: relative;
+        }
+
+        .highlight-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: #d4af37;
+            animation: expandWidth 1s ease forwards 1s;
+        }
+
+        .sub-headline {
+            font-family: 'Inter Display', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: #cccccc;
+            max-width: 600px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.6s;
+        }
+
+        .cta-button {
+            background-color: #d4af37;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 40px;
+            padding: 16px 32px;
+            font-family: 'Inter Display', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.8s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .button-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #1a1a1a;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Hero Images Section */
+        .hero-images {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            margin-top: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1s;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            max-width: 350px;
+            aspect-ratio: 1.4 / 1;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero-image-container:nth-child(2) {
+            transform: rotate(-2deg);
+        }
+
+        .hero-image-container:nth-child(3) {
+            transform: rotate(2deg);
+        }
+
+        .hero-image-container:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* Barbers Section */
+        .barbers-section {
+            width: 100%;
+            max-width: 1440px;
+            margin-top: 100px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1.2s;
+        }
+
+        .barbers-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+
+        .barbers-label {
+            font-family: 'Inter Display', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #d4af37;
+            text-decoration: underline;
+        }
+
+        .barbers-title {
+            font-family: 'Inter Display', sans-serif;
+            font-size: 48px;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .barbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 80px;
+            width: 100%;
+        }
+
+        .barber-card {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            aspect-ratio: 0.843 / 1;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .barber-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .barber-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .barber-card:hover .barber-image {
+            filter: grayscale(0%);
+        }
+
+        .barber-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, transparent 51%, rgba(0, 0, 0, 0.8) 100%);
+            padding: 40px 20px 20px;
+        }
+
+        .barber-info {
+            color: white;
+        }
+
+        .barber-name {
+            font-family: 'Inter Display', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .barber-specialty {
+            font-family: 'Inter Display', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: #d4af37;
+        }
+
+        /* Floating Appointment Button */
+        .floating-appointment-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 24px;
+            font-family: 'Inter Display', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .floating-appointment-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+        }
+
+        .appointment-icon {
+            width: 20px;
+            height: 20px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #2d2d2d;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #d4af37;
+        }
+
+        .modal-title {
+            font-family: 'Inter Display', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Inter Display', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #cccccc;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #444;
+            border-radius: 8px;
+            background: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Inter Display', sans-serif;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .form-group input::placeholder {
+            color: #888;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Inter Display', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @media (max-width: 1199px) {
+            .main-headline {
+                font-size: 60px;
+            }
+            
+            .sub-headline {
+                font-size: 18px;
+            }
+            
+            .hero-section {
+                padding: 100px 32px 80px;
+            }
+
+            .barbers-title {
+                font-size: 40px;
+            }
+
+            .barbers-grid {
+                gap: 60px;
+            }
+
+            .floating-appointment-btn {
+                bottom: 30px;
+                right: 30px;
+                padding: 14px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 809px) {
+            .main-headline {
+                font-size: 40px;
+            }
+            
+            .sub-headline {
+                font-size: 16px;
+            }
+            
+            .hero-section {
+                padding: 120px 16px 100px;
+            }
+            
+            .hero-images {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-image-container {
+                max-width: 100%;
+                transform: rotate(0deg);
+            }
+            
+            .hero-image-container:nth-child(2),
+            .hero-image-container:nth-child(3) {
+                transform: rotate(0deg);
+            }
+            
+            .barbers-section {
+                margin-top: 60px;
+            }
+
+            .barbers-title {
+                font-size: 32px;
+            }
+
+            .barbers-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .barber-card {
+                border-radius: 20px;
+            }
+
+            .floating-appointment-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 16px;
+                font-size: 12px;
+            }
+
+            .modal {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="content-container">
+            <div class="social-proof">
+                <div class="profile-images">
+                    <img src="../orLTB50f8SXz.com/images/rdTIJAFwPDJ0Cwgeu34FpwvA4Q_scale-down-to=1024.jpg" alt="Cliente 1" class="profile-image">
+                    <img src="../orLTB50f8SXz.com/images/uNLhp2G3hyQAkajCiiq931tBw_scale-down-to=1024.jpg" alt="Cliente 2" class="profile-image">
+                    <img src="../orLTB50f8SXz.com/images/RYf8itfOWMcQx9R3KKweRt9R9g_scale-down-to=1024.jpg" alt="Cliente 3" class="profile-image">
+                </div>
+                <span>+500 clientes satisfeitos</span>
+            </div>
+
+            <h1 class="main-headline">
+                Seu novo estilo<br>
+                <span class="highlight-text">começa aqui</span>
+            </h1>
+
+            <p class="sub-headline">
+                Barbearia premium com os melhores profissionais da cidade. 
+                Cortes modernos, barbas perfeitas e atendimento de primeira.
+            </p>
+
+            <button class="cta-button">
+                Agende seu horário
+                <div class="button-dot"></div>
+            </button>
+
+            <!-- Hero Images Section -->
+            <div class="hero-images">
+                <div class="hero-image-container">
+                    <img src="../orLTB50f8SXz.com/images/rdTIJAFwPDJ0Cwgeu34FpwvA4Q_scale-down-to=1024.jpg" 
+                         alt="Barbearia moderna com ambiente elegante">
+                </div>
+                <div class="hero-image-container">
+                    <img src="../orLTB50f8SXz.com/images/uNLhp2G3hyQAkajCiiq931tBw_scale-down-to=1024.jpg" 
+                         alt="Corte de cabelo profissional em andamento">
+                </div>
+                <div class="hero-image-container">
+                    <img src="../orLTB50f8SXz.com/images/RYf8itfOWMcQx9R3KKweRt9R9g_scale-down-to=1024.jpg" 
+                         alt="Resultado final de um corte moderno">
+                </div>
+            </div>
+
+            <!-- Barbers Section -->
+            <div class="barbers-section">
+                <div class="barbers-header">
+                    <div class="barbers-label">[NOSSA EQUIPE]</div>
+                    <h2 class="barbers-title">Conheça os profissionais que vão cuidar do seu estilo</h2>
+                </div>
+
+                <div class="barbers-grid">
+                    <div class="barber-card">
+                        <img src="../orLTB50f8SXz.com/images/pgRxMfn0bVl0Pxo4fpydT2j2UY_scale-down-to=1024.png" alt="João Silva" class="barber-image">
+                        <div class="barber-overlay">
+                            <div class="barber-info">
+                                <div class="barber-name">João Silva</div>
+                                <div class="barber-specialty">Especialista em Cortes Modernos</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="barber-card">
+                        <img src="../orLTB50f8SXz.com/images/zeD4BoBbRjUc.png" alt="Carlos Santos" class="barber-image">
+                        <div class="barber-overlay">
+                            <div class="barber-info">
+                                <div class="barber-name">Carlos Santos</div>
+                                <div class="barber-specialty">Mestre em Barbas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="barber-card">
+                        <img src="../orLTB50f8SXz.com/images/wTykhobkDRmQ.png" alt="Pedro Costa" class="barber-image">
+                        <div class="barber-overlay">
+                            <div class="barber-info">
+                                <div class="barber-name">Pedro Costa</div>
+                                <div class="barber-specialty">Especialista em Degradê</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="barber-card">
+                        <img src="../orLTB50f8SXz.com/images/fgKLLcRfzjZ3.png" alt="Lucas Oliveira" class="barber-image">
+                        <div class="barber-overlay">
+                            <div class="barber-info">
+                                <div class="barber-name">Lucas Oliveira</div>
+                                <div class="barber-specialty">Cortes Clássicos</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="barber-card">
+                        <img src="../orLTB50f8SXz.com/images/79CJJAnWjQx8.png" alt="Rafael Lima" class="barber-image">
+                        <div class="barber-overlay">
+                            <div class="barber-info">
+                                <div class="barber-name">Rafael Lima</div>
+                                <div class="barber-specialty">Cortes Urbanos</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="barber-card">
+                        <img src="../orLTB50f8SXz.com/images/Do7CbfV2PbjA.png" alt="André Pereira" class="barber-image">
+                        <div class="barber-overlay">
+                            <div class="barber-info">
+                                <div class="barber-name">André Pereira</div>
+                                <div class="barber-specialty">Cortes Premium</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Appointment Button -->
+    <button class="floating-appointment-btn" onclick="openModal()">
+        <div class="appointment-icon">✂️</div>
+        Agendar Corte
+    </button>
+
+    <!-- Appointment Modal -->
+    <div class="modal-overlay" id="appointmentModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 class="modal-title">Agende seu Horário</h3>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label for="name">Nome completo</label>
+                    <input type="text" id="name" name="name" placeholder="Digite seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(11) 99999-9999" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Data</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">Horário</label>
+                    <select id="time" name="time" required>
+                        <option value="">Selecione um horário</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="barber">Barbeiro</label>
+                    <select id="barber" name="barber" required>
+                        <option value="">Escolha seu barbeiro</option>
+                        <option value="joao">João Silva - Cortes Modernos</option>
+                        <option value="carlos">Carlos Santos - Mestre em Barbas</option>
+                        <option value="pedro">Pedro Costa - Especialista em Degradê</option>
+                        <option value="lucas">Lucas Oliveira - Cortes Clássicos</option>
+                        <option value="rafael">Rafael Lima - Cortes Urbanos</option>
+                        <option value="andre">André Pereira - Cortes Premium</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Confirmar Agendamento</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        function openModal() {
+            document.getElementById('appointmentModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('appointmentModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('appointmentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const appointment = {
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                date: formData.get('date'),
+                time: formData.get('time'),
+                barber: formData.get('barber')
+            };
+
+            // Here you would typically send this data to your backend
+            console.log('Agendamento:', appointment);
+            
+            // Show success message (you can customize this)
+            alert('Agendamento realizado com sucesso! Entraremos em contato para confirmar.');
+            
+            // Close modal and reset form
+            closeModal();
+            this.reset();
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+    </script>
+</body>
+</html> 
